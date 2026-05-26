@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#3B6D11">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PetCare">
+<title>PetCare - Jurnal Animal</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192x192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --g50:#EAF3DE;--g100:#C0DD97;--g400:#639922;--g600:#3B6D11;--g800:#27500A;
+  --t50:#E1F5EE;--t400:#1D9E75;--t600:#0F6E56;
+  --a50:#FAEEDA;--a400:#BA7517;--a600:#854F0B;
+  --c50:#FAECE7;--c400:#D85A30;--c600:#993C1D;
+  --b50:#E6F1FB;--b400:#378ADD;--b600:#185FA5;
+  --r50:#FCEBEB;--r400:#E24B4A;--r600:#A32D2D;
+  --p50:#EEEDFE;--p400:#7F77DD;--p600:#534AB7;--p800:#3C3489;
+  --bg:#f5f5f0;--surface:#fff;--border:rgba(0,0,0,0.1);--border2:rgba(0,0,0,0.2);
+  --text:#1a1a1a;--text2:#666;--text3:#999;
+  --radius:8px;--radius-lg:12px;--radius-xl:20px;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#111;--surface:#1e1e1e;--border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.2);--text:#f0f0f0;--text2:#aaa;--text3:#666;}
+}
+html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:16px}
+#app{height:100%;display:flex;flex-direction:column;max-width:480px;margin:0 auto}
+.hdr{background:var(--surface);border-bottom:0.5px solid var(--border);padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px;flex-shrink:0}
+.av{width:40px;height:40px;border-radius:50%;background:var(--g50);border:2px solid var(--g100);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;cursor:pointer}
+.pname{font-size:15px;font-weight:600;color:var(--text)}
+.pmeta{font-size:11px;color:var(--text2);margin-top:1px}
+.hbtn{background:none;border:0.5px solid var(--border2);border-radius:var(--radius);padding:6px 10px;font-size:13px;color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:4px}
+.pages{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.pg{display:none;padding:12px 14px 80px}
+.pg.on{display:block}
+.bnav{background:var(--surface);border-top:0.5px solid var(--border);display:flex;padding:6px 0;padding-bottom:calc(6px + env(safe-area-inset-bottom));flex-shrink:0}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:4px;color:var(--text2);font-size:9px;border-radius:var(--radius)}
+.ni i{font-size:21px}
+.ni.on{color:var(--g600)}
+.fab{position:fixed;bottom:calc(62px + env(safe-area-inset-bottom));right:18px;width:52px;height:52px;border-radius:50%;background:var(--g600);color:#fff;border:none;font-size:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:40;box-shadow:0 2px 12px rgba(0,0,0,0.2);transition:transform .1s}
+.fab:active{transform:scale(.92)}
+.card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:13px 15px;margin-bottom:10px}
+.ctit{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.scard{background:var(--bg);border-radius:var(--radius);padding:11px;text-align:center}
+.sval{font-size:20px;font-weight:600;color:var(--text)}
+.slbl{font-size:11px;color:var(--text2);margin-top:2px}
+.irow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--border)}
+.irow:last-child{border-bottom:none;padding-bottom:0}
+.ico{width:34px;height:34px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.ico.g{background:var(--g50);color:var(--g600)}
+.ico.t{background:var(--t50);color:var(--t600)}
+.ico.a{background:var(--a50);color:var(--a600)}
+.ico.b{background:var(--b50);color:var(--b600)}
+.ico.p{background:var(--p50);color:var(--p600)}
+.iname{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isub{font-size:11px;color:var(--text2);margin-top:1px}
+.icost{font-size:13px;font-weight:600;color:var(--g600)}
+.bdg{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:99px}
+.bg{background:var(--g50);color:var(--g800)}
+.bt{background:var(--t50);color:var(--t600)}
+.ba{background:var(--a50);color:var(--a600)}
+.bb{background:var(--b50);color:var(--b600)}
+.bp{background:var(--p50);color:var(--p800)}
+.br{background:var(--r50);color:var(--r600)}
+.sectt{font-size:12px;font-weight:600;color:var(--text2);margin:14px 0 7px}
+.empty{text-align:center;padding:32px 14px;color:var(--text2);font-size:14px}
+.empty i{font-size:36px;display:block;margin-bottom:8px;opacity:.35}
+.delbtn{background:none;border:none;cursor:pointer;color:var(--text3);padding:6px;font-size:16px;flex-shrink:0}
+.delbtn:active{color:var(--r400)}
+.upitem{display:flex;align-items:center;gap:9px;padding:10px;border-radius:var(--radius);background:var(--a50);margin-bottom:7px}
+.updot{width:8px;height:8px;border-radius:50%;background:var(--a400);flex-shrink:0}
+.uptxt{font-size:13px;color:var(--text)}
+.updays{font-size:11px;color:var(--a600);font-weight:600}
+.mbar-wrap{display:flex;align-items:flex-end;gap:2px;height:72px;margin:7px 0}
+.mbc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.mbar{width:100%;border-radius:2px 2px 0 0;background:var(--border);min-height:2px}
+.mbar.d{background:var(--g400)}
+.filters{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.fbtn{background:none;border:0.5px solid var(--border2);border-radius:99px;padding:5px 12px;font-size:12px;color:var(--text2);cursor:pointer;white-space:nowrap}
+.fbtn.on{background:var(--g50);border-color:var(--g400);color:var(--g600);font-weight:600}
+.yr-sel{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.yrbtn{background:none;border:0.5px solid var(--border2);border-radius:var(--radius);padding:6px 10px;font-size:14px;cursor:pointer;color:var(--text2)}
+.yr-lbl{font-size:16px;font-weight:600;color:var(--text);flex:1;text-align:center}
+.trend-up{color:var(--r600);font-size:11px;font-weight:600}
+.trend-dn{color:var(--t600);font-size:11px;font-weight:600}
+.trend-eq{color:var(--text2);font-size:11px}
+.vcard{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:12px 14px;margin-bottom:8px}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;align-items:flex-end;justify-content:center}
+.overlay.on{display:flex}
+.sheet{background:var(--surface);border-radius:var(--radius-xl) var(--radius-xl) 0 0;padding:20px 18px;padding-bottom:calc(24px + env(safe-area-inset-bottom));width:100%;max-height:90vh;overflow-y:auto}
+.handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 16px}
+.stit{font-size:16px;font-weight:600;margin-bottom:14px;color:var(--text)}
+.fg{margin-bottom:12px}
+.fl{font-size:12px;color:var(--text2);margin-bottom:5px;display:block}
+.fi{width:100%;padding:10px 12px;font-size:15px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--surface);color:var(--text);outline:none;-webkit-appearance:none}
+.fi:focus{border-color:var(--g600)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.tbtn{padding:10px 4px;border:0.5px solid var(--border2);border-radius:var(--radius);background:none;cursor:pointer;font-size:11px;color:var(--text2);text-align:center}
+.tbtn i{display:block;font-size:18px;margin-bottom:3px}
+.tbtn.on{border-color:var(--g600);background:var(--g50);color:var(--g600);font-weight:600}
+.pbtn{width:100%;padding:13px;background:var(--g600);color:#fff;border:none;border-radius:var(--radius);font-size:15px;font-weight:600;cursor:pointer;margin-top:6px}
+.pbtn:active{opacity:.85}
+.cbtn{width:100%;padding:11px;background:none;border:0.5px solid var(--border2);border-radius:var(--radius);font-size:14px;color:var(--text2);cursor:pointer;margin-top:8px}
+.egrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+.ebtn{padding:6px;border:0.5px solid var(--border);border-radius:var(--radius);font-size:20px;cursor:pointer;background:none;text-align:center}
+.ebtn.on{border-color:var(--g600);background:var(--g50)}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hdr">
+    <div class="av" id="av" onclick="openPet()">🐶</div>
+    <div style="flex:1">
+      <div class="pname" id="pname">Buddy</div>
+      <div class="pmeta" id="pmeta"></div>
+    </div>
+    <button class="hbtn" onclick="exportCSV()"><i class="ti ti-download"></i> Export</button>
+  </div>
+
+  <div class="pages" id="pages">
+    <div class="pg on" id="pg-home">
+      <div class="sgrid" id="statsGrid"></div>
+      <div class="card" id="weightCard"></div>
+      <div class="card">
+        <div class="ctit">Costuri lunare <span id="homeYear"></span></div>
+        <div class="mbar-wrap" id="mChart"></div>
+        <div style="display:flex;justify-content:space-between">
+          <span style="font-size:9px;color:var(--text2)">Ian</span>
+          <span style="font-size:9px;color:var(--text2)">Dec</span>
+        </div>
+      </div>
+      <div id="upcoming"></div>
+      <div class="sectt">Activitate recentă</div>
+      <div id="recent"></div>
+    </div>
+
+    <div class="pg" id="pg-weight">
+      <div id="weightContent"></div>
+    </div>
+
+    <div class="pg" id="pg-visits">
+      <div class="filters" id="visitFilters"></div>
+      <div id="visitList"></div>
+    </div>
+
+    <div class="pg" id="pg-vaccines">
+      <div class="filters" id="vacFilters"></div>
+      <div id="vacList"></div>
+    </div>
+
+    <div class="pg" id="pg-annual">
+      <div class="yr-sel">
+        <button class="yrbtn" onclick="changeYear(-1)"><i class="ti ti-chevron-left"></i></button>
+        <div class="yr-lbl" id="yrLbl"></div>
+        <button class="yrbtn" onclick="changeYear(1)"><i class="ti ti-chevron-right"></i></button>
+      </div>
+      <div id="annualContent"></div>
+    </div>
+  </div>
+
+  <button class="fab" onclick="openAdd()"><i class="ti ti-plus"></i></button>
+
+  <nav class="bnav">
+    <button class="ni on" onclick="nav('home',this)"><i class="ti ti-home"></i>Acasă</button>
+    <button class="ni" onclick="nav('weight',this)"><i class="ti ti-weight"></i>Greutate</button>
+    <button class="ni" onclick="nav('visits',this)"><i class="ti ti-stethoscope"></i>Vizite</button>
+    <button class="ni" onclick="nav('vaccines',this)"><i class="ti ti-vaccine"></i>Vaccinări</button>
+    <button class="ni" onclick="nav('annual',this)"><i class="ti ti-chart-bar"></i>Anual</button>
+  </nav>
+</div>
+
+<!-- ADD MODAL -->
+<div class="overlay" id="addOv" onclick="bgClose(event,'addOv')">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="stit">Adaugă înregistrare</div>
+    <div class="tsel">
+      <button class="tbtn on" onclick="selType('visit',this)"><i class="ti ti-stethoscope"></i>Vizită vet</button>
+      <button class="tbtn" onclick="selType('vaccine',this)"><i class="ti ti-vaccine"></i>Vaccinare</button>
+      <button class="tbtn" onclick="selType('medicine',this)"><i class="ti ti-pill"></i>Tratament</button>
+      <button class="tbtn" onclick="selType('note',this)"><i class="ti ti-notes"></i>Notă</button>
+      <button class="tbtn" onclick="selType('weight',this)"><i class="ti ti-weight"></i>Greutate</button>
+    </div>
+    <div class="fg"><label class="fl" id="titleLbl">Titlu</label><input class="fi" id="iTitle" type="text" placeholder="ex: Control anual..."></div>
+    <div class="frow">
+      <div class="fg"><label class="fl">Data</label><input class="fi" id="iDate" type="date"></div>
+      <div class="fg" id="costFg"><label class="fl">Cost (lei)</label><input class="fi" id="iCost" type="number" min="0" placeholder="0"></div>
+    </div>
+    <div class="fg" id="weightFg" style="display:none"><label class="fl">Greutate (kg)</label><input class="fi" id="iWeight" type="number" min="0" step="0.1" placeholder="ex: 28.5"></div>
+    <div class="fg" id="nextDG"><label class="fl">Data rapelului</label><input class="fi" id="iNext" type="date"></div>
+    <div class="fg"><label class="fl">Note</label><textarea class="fi" id="iNotes" rows="3" placeholder="Observații, medicamente..."></textarea></div>
+    <button class="pbtn" onclick="saveEntry()">Salvează</button>
+    <button class="cbtn" onclick="closeOv('addOv')">Anulează</button>
+  </div>
+</div>
+
+<!-- PET MODAL -->
+<div class="overlay" id="petOv" onclick="bgClose(event,'petOv')">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="stit">Profilul animalului</div>
+    <div class="fg"><label class="fl">Emoji</label><div class="egrid" id="egrid"></div></div>
+    <div class="fg"><label class="fl">Nume</label><input class="fi" id="pnm" type="text"></div>
+    <div class="frow">
+      <div class="fg"><label class="fl">Rasă</label><input class="fi" id="pbr" type="text"></div>
+      <div class="fg"><label class="fl">Data nașterii</label><input class="fi" id="pbd" type="date"></div>
+    </div>
+    <div class="fg"><label class="fl">Specie</label>
+      <select class="fi" id="psp">
+        <option>Câine</option><option>Pisică</option><option>Iepure</option><option>Hamster</option><option>Pasăre</option><option>Pește</option><option>Altul</option>
+      </select>
+    </div>
+    <button class="pbtn" onclick="savePet()">Salvează</button>
+    <button class="cbtn" onclick="closeOv('petOv')">Anulează</button>
+  </div>
+</div>
+
+<script>
+const EMOJIS=['🐶','🐱','🐰','🐹','🦜','🐠','🐢','🐴','🐇','🦊','🐾','🐻'];
+const MO=['Ian','Feb','Mar','Apr','Mai','Iun','Iul','Aug','Sep','Oct','Nov','Dec'];
+const MOF=['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'];
+const TICON={visit:'ti-stethoscope',vaccine:'ti-vaccine',medicine:'ti-pill',note:'ti-notes',weight:'ti-weight'};
+const TCLS={visit:'t',vaccine:'g',medicine:'a',note:'b',weight:'p'};
+const TLAB={visit:'Vizită',vaccine:'Vaccin',medicine:'Tratament',note:'Notă',weight:'Greutate'};
+const TCOL={visit:'bt',vaccine:'bg',medicine:'ba',note:'bb',weight:'bp'};
+
+function ld(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+
+let pet=ld('pc_pet',{name:'Buddy',breed:'Golden Retriever',species:'Câine',birth:'2022-03-15',emoji:'🐶'});
+let entries=ld('pc_entries',[
+  {id:1,type:'visit',title:'Control anual',date:'2025-01-10',cost:150,notes:'Greutate normală',nextDate:''},
+  {id:2,type:'weight',title:'Cântărire',date:'2025-01-10',cost:0,notes:'',nextDate:'',kg:28.4},
+  {id:3,type:'vaccine',title:'Vaccin Rabie',date:'2025-02-05',cost:80,notes:'Rapel anual',nextDate:'2026-02-05'},
+  {id:4,type:'weight',title:'Cântărire',date:'2025-03-01',cost:0,notes:'',nextDate:'',kg:29.1},
+  {id:5,type:'medicine',title:'Deparazitare',date:'2025-03-20',cost:45,notes:'Drontal Plus',nextDate:'2025-09-20'},
+  {id:6,type:'visit',title:'Probleme digestive',date:'2025-04-15',cost:220,notes:'Probiotice 10 zile',nextDate:''},
+  {id:7,type:'weight',title:'Cântărire',date:'2025-04-15',cost:0,notes:'Ușor supraponderal',nextDate:'',kg:30.2},
+  {id:8,type:'vaccine',title:'Vaccin Parvovirusă',date:'2025-05-08',cost:90,notes:'DHPPi',nextDate:'2026-05-08'},
+  {id:9,type:'weight',title:'Cântărire',date:'2025-06-10',cost:0,notes:'',nextDate:'',kg:29.5},
+  {id:10,type:'visit',title:'Curățare dinți',date:'2025-07-20',cost:180,notes:'Tartru moderat',nextDate:'2026-01-20'},
+  {id:11,type:'weight',title:'Cântărire',date:'2025-07-20',cost:0,notes:'',nextDate:'',kg:29.0},
+]);
+let cType='visit',selEmoji=pet.emoji,visitFilter='all',vacFilter='all',annualYear=new Date().getFullYear(),nid=ld('pc_nid',30);
+
+function savAll(){sv('pc_pet',pet);sv('pc_entries',entries);sv('pc_nid',nid)}
+function age(){if(!pet.birth)return'';const b=new Date(pet.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y<=0?'< 1 an':y+(y===1?' an':' ani')}
+function fmt(d){if(!d)return'';const dt=new Date(d);return dt.getDate()+' '+MOF[dt.getMonth()]+' '+dt.getFullYear()}
+function fmtS(d){if(!d)return'';const dt=new Date(d);return dt.getDate()+' '+MO[dt.getMonth()]}
+function daysTo(d){const n=new Date();n.setHours(0,0,0,0);const t=new Date(d);t.setHours(0,0,0,0);return Math.round((t-n)/86400000)}
+function curY(){return new Date().getFullYear()}
+function byYear(y){return entries.filter(e=>new Date(e.date).getFullYear()===y)}
+function monthData(y){const d=new Array(12).fill(0);byYear(y).forEach(e=>{d[new Date(e.date).getMonth()]+=(e.cost||0)});return d}
+function wEntries(){return entries.filter(e=>e.type==='weight'&&e.kg>0).sort((a,b)=>new Date(a.date)-new Date(b.date))}
+function lastW(){const w=wEntries();return w.length?w[w.length-1]:null}
+
+function renderHdr(){
+  document.getElementById('av').textContent=pet.emoji;
+  document.getElementById('pname').textContent=pet.name;
+  const lw=lastW();
+  document.getElementById('pmeta').textContent=(pet.breed||'')+(age()?' · '+age():'')+( lw?' · '+parseFloat(lw.kg).toFixed(1)+' kg':'');
+}
+
+function renderWeightCard(){
+  const ws=wEntries();
+  const el=document.getElementById('weightCard');
+  if(ws.length===0){el.innerHTML='<div class="ctit">Greutate</div><div style="text-align:center;padding:10px 0;font-size:13px;color:var(--text2)">Apasă + → Greutate pentru a adăuga prima cântărire.</div>';return;}
+  const last=ws[ws.length-1];const prev=ws.length>1?ws[ws.length-2]:null;
+  const diff=prev?parseFloat((last.kg-prev.kg).toFixed(1)):null;
+  let th='';
+  if(diff!==null){if(diff>0)th=`<span class="trend-up"><i class="ti ti-arrow-up"></i>+${diff} kg</span>`;else if(diff<0)th=`<span class="trend-dn"><i class="ti ti-arrow-down"></i>${diff} kg</span>`;else th=`<span class="trend-eq">±0 kg</span>`;}
+  const show=ws.slice(-8);const minK=Math.min(...show.map(w=>w.kg));const maxK=Math.max(...show.map(w=>w.kg));const range=maxK-minK||1;
+  el.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+    <div class="ctit" style="margin:0">Greutate</div>
+    <div style="display:flex;align-items:center;gap:8px"><span style="font-size:20px;font-weight:600;color:var(--text)">${parseFloat(last.kg).toFixed(1)} kg</span>${th}</div>
+  </div>
+  <svg viewBox="0 0 100 54" style="width:100%;height:58px;overflow:visible">
+    <polyline points="${show.map((w,i)=>`${(i*100/(show.length-1||1)).toFixed(1)},${(52-((w.kg-minK)/range*50)).toFixed(1)}`).join(' ')}" fill="none" stroke="${getComputedStyle(document.documentElement).getPropertyValue('--g400').trim()||'#639922'}" stroke-width="1.5" stroke-linejoin="round"/>
+    ${show.map((w,i)=>`<circle cx="${(i*100/(show.length-1||1)).toFixed(1)}" cy="${(52-((w.kg-minK)/range*50)).toFixed(1)}" r="2.5" fill="#639922"/>`).join('')}
+  </svg>
+  <div style="display:flex;justify-content:space-between;margin-top:2px">
+    <span style="font-size:9px;color:var(--text2)">${fmtS(show[0].date)}</span>
+    <span style="font-size:9px;color:var(--text2)">${fmtS(show[show.length-1].date)}</span>
+  </div>`;
+}
+
+function renderWeightPage(){
+  const ws=wEntries();const el=document.getElementById('weightContent');
+  if(ws.length===0){el.innerHTML='<div class="empty"><i class="ti ti-weight"></i>Nicio cântărire înregistrată</div>';return;}
+  const min=Math.min(...ws.map(w=>w.kg));const max=Math.max(...ws.map(w=>w.kg));
+  const last=ws[ws.length-1];const first=ws[0];
+  const totalDiff=parseFloat((last.kg-first.kg).toFixed(1));
+  let html=`<div class="sgrid" style="margin-bottom:10px">
+    <div class="scard"><div class="sval">${parseFloat(last.kg).toFixed(1)} kg</div><div class="slbl">Actuală</div></div>
+    <div class="scard"><div class="sval">${ws.length}</div><div class="slbl">Cântăriri</div></div>
+    <div class="scard"><div class="sval">${parseFloat(min).toFixed(1)} kg</div><div class="slbl">Minim</div></div>
+    <div class="scard"><div class="sval">${parseFloat(max).toFixed(1)} kg</div><div class="slbl">Maxim</div></div>
+  </div>`;
+  if(ws.length>1){
+    const H=80;const minK=min;const range=max-min||1;
+    html+=`<div class="card"><div class="ctit">Evoluție greutate</div>
+      <svg viewBox="0 0 100 ${H+16}" style="width:100%;height:100px;overflow:visible">
+        <polyline points="${ws.map((w,i)=>`${(i*100/(ws.length-1)).toFixed(1)},${(H-((w.kg-minK)/range*H)).toFixed(1)}`).join(' ')}" fill="none" stroke="#639922" stroke-width="1.5" stroke-linejoin="round"/>
+        ${ws.map((w,i)=>`<circle cx="${(i*100/(ws.length-1)).toFixed(1)}" cy="${(H-((w.kg-minK)/range*H)).toFixed(1)}" r="2.5" fill="#639922"/>`).join('')}
+        <text x="0" y="${H+12}" font-size="7" fill="#888" font-family="sans-serif">${fmtS(ws[0].date)}</text>
+        <text x="100" y="${H+12}" font-size="7" fill="#888" text-anchor="end" font-family="sans-serif">${fmtS(ws[ws.length-1].date)}</text>
+        <text x="1" y="8" font-size="7" fill="#888" font-family="sans-serif">${parseFloat(max).toFixed(1)} kg</text>
+        <text x="1" y="${H}" font-size="7" fill="#888" font-family="sans-serif">${parseFloat(min).toFixed(1)} kg</text>
+      </svg>
+      <div style="text-align:center;font-size:12px;color:var(--text2);margin-top:4px">Variație totală: <span style="font-weight:600;color:${totalDiff>0?'var(--r600)':totalDiff<0?'var(--t600)':'var(--text2)'}">${totalDiff>0?'+':''}${totalDiff} kg</span></div>
+    </div>`;
+  }
+  html+='<div class="sectt">Istoric</div>';
+  html+=[...ws].reverse().map((w,i,arr)=>{
+    const prev=arr[i+1];const diff=prev?parseFloat((w.kg-prev.kg).toFixed(1)):null;
+    let dh='';if(diff!==null){if(diff>0)dh=`<span class="trend-up">+${diff}</span>`;else if(diff<0)dh=`<span class="trend-dn">${diff}</span>`;else dh=`<span class="trend-eq">±0</span>`;}
+    return`<div class="vcard"><div style="display:flex;align-items:center;gap:9px">
+      <div class="ico p"><i class="ti ti-weight"></i></div>
+      <div style="flex:1"><div style="display:flex;align-items:center;gap:6px"><span style="font-size:15px;font-weight:600;color:var(--text)">${parseFloat(w.kg).toFixed(1)} kg</span>${dh}</div>
+      <div class="isub">${fmt(w.date)}</div>${w.notes?`<div style="font-size:12px;color:var(--text2);margin-top:3px">${w.notes}</div>`:''}</div>
+      <button class="delbtn" onclick="delEntry(${w.id})"><i class="ti ti-trash"></i></button>
+    </div></div>`;
+  }).join('');
+  el.innerHTML=html;
+}
+
+function renderHome(){
+  const y=curY();document.getElementById('homeYear').textContent=y;
+  const ents=byYear(y);const total=ents.reduce((s,e)=>s+(e.cost||0),0);
+  const lw=lastW();
+  document.getElementById('statsGrid').innerHTML=`
+    <div class="scard"><div class="sval">${total.toLocaleString()} lei</div><div class="slbl">Total ${y}</div></div>
+    <div class="scard"><div class="sval">${ents.filter(e=>e.type==='visit').length}</div><div class="slbl">Vizite vet</div></div>
+    <div class="scard"><div class="sval">${ents.filter(e=>e.type==='vaccine').length}</div><div class="slbl">Vaccinări</div></div>
+    <div class="scard"><div class="sval">${lw?parseFloat(lw.kg).toFixed(1)+' kg':'—'}</div><div class="slbl">Greutate</div></div>`;
+  renderWeightCard();
+  const md=monthData(y);const mx=Math.max(...md,1);
+  document.getElementById('mChart').innerHTML=md.map((v,i)=>`<div class="mbc" title="${MO[i]}: ${v} lei"><div class="mbar ${v>0?'d':''}" style="height:${Math.round(v/mx*66)+2}px"></div></div>`).join('');
+  const up=entries.filter(e=>e.nextDate&&daysTo(e.nextDate)>=0&&daysTo(e.nextDate)<=60).sort((a,b)=>new Date(a.nextDate)-new Date(b.nextDate));
+  document.getElementById('upcoming').innerHTML=up.length?'<div class="sectt">Urmează în curând</div>'+up.slice(0,3).map(e=>{const d=daysTo(e.nextDate);return`<div class="upitem"><div class="updot"></div><div style="flex:1"><div class="uptxt">${e.title}</div><div class="updays">${d===0?'Azi':d===1?'Mâine':'În '+d+' zile'} · ${fmt(e.nextDate)}</div></div></div>`;}).join(''):'';
+  const rec=[...entries].filter(e=>e.type!=='weight').sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);
+  document.getElementById('recent').innerHTML=rec.length?rec.map(e=>rowHtml(e,true)).join(''):'<div class="empty"><i class="ti ti-paw"></i>Nicio activitate încă</div>';
+}
+
+function rowHtml(e,compact){
+  return`<div class="irow">
+    <div class="ico ${TCLS[e.type]}"><i class="ti ${TICON[e.type]}"></i></div>
+    <div style="flex:1;min-width:0">
+      <div class="iname">${e.title}</div>
+      <div class="isub"><span class="bdg ${TCOL[e.type]}">${TLAB[e.type]}</span> · ${fmt(e.date)}</div>
+      ${!compact&&e.notes?`<div style="font-size:12px;color:var(--text2);margin-top:4px;line-height:1.5">${e.notes}</div>`:''}
+    </div>
+    <div style="text-align:right;flex-shrink:0">
+      <div class="icost">${e.cost>0?e.cost.toLocaleString()+' lei':'—'}</div>
+      <button class="delbtn" onclick="delEntry(${e.id})"><i class="ti ti-trash"></i></button>
+    </div>
+  </div>`;
+}
+
+function renderVisits(){
+  const types=['all','visit','medicine','note'];const labs=['Toate','Vizite','Tratamente','Note'];
+  document.getElementById('visitFilters').innerHTML=types.map((t,i)=>`<button class="fbtn ${visitFilter===t?'on':''}" onclick="setVF('${t}')">${labs[i]}</button>`).join('');
+  const list=entries.filter(e=>!['vaccine','weight'].includes(e.type)&&(visitFilter==='all'||e.type===visitFilter)).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  document.getElementById('visitList').innerHTML=list.length?list.map(e=>`<div class="vcard">${rowHtml(e,false)}</div>`).join(''):'<div class="empty"><i class="ti ti-stethoscope"></i>Nicio înregistrare</div>';
+}
+function setVF(t){visitFilter=t;renderVisits()}
+
+function renderVaccines(){
+  const statuses=['all','upcoming','expired'];const labs=['Toate','Active','Expirate'];
+  document.getElementById('vacFilters').innerHTML=statuses.map((s,i)=>`<button class="fbtn ${vacFilter===s?'on':''}" onclick="setVacF('${s}')">${labs[i]}</button>`).join('');
+  let list=entries.filter(e=>e.type==='vaccine').sort((a,b)=>new Date(b.date)-new Date(a.date));
+  if(vacFilter==='upcoming')list=list.filter(e=>e.nextDate&&daysTo(e.nextDate)>=0);
+  if(vacFilter==='expired')list=list.filter(e=>e.nextDate&&daysTo(e.nextDate)<0);
+  document.getElementById('vacList').innerHTML=list.length?list.map(e=>{
+    let nb='';if(e.nextDate){const d=daysTo(e.nextDate);nb=d<0?'<span class="bdg br">Expirat</span>':d<=30?`<span class="bdg ba">Rapel în ${d} zile</span>`:`<span class="bdg bg">Rapel: ${fmt(e.nextDate)}</span>`;}
+    return`<div class="vcard"><div style="display:flex;align-items:flex-start;gap:9px">
+      <div class="ico g" style="margin-top:2px"><i class="ti ti-vaccine"></i></div>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><div class="iname">${e.title}</div><div class="icost;flex-shrink:0">${e.cost>0?e.cost.toLocaleString()+' lei':'—'}</div></div>
+        <div class="isub">${fmt(e.date)}</div>${nb?`<div style="margin-top:5px">${nb}</div>`:''}
+        ${e.notes?`<div style="font-size:12px;color:var(--text2);margin-top:5px;line-height:1.5">${e.notes}</div>`:''}
+      </div>
+      <button class="delbtn" onclick="delEntry(${e.id})"><i class="ti ti-trash"></i></button>
+    </div></div>`;
+  }).join(''):'<div class="empty"><i class="ti ti-vaccine"></i>Niciun vaccin înregistrat</div>';
+}
+function setVacF(s){vacFilter=s;renderVaccines()}
+
+function renderAnnual(){
+  document.getElementById('yrLbl').textContent=annualYear;
+  const ents=byYear(annualYear).filter(e=>e.type!=='weight');
+  const total=ents.reduce((s,e)=>s+(e.cost||0),0);
+  const el=document.getElementById('annualContent');
+  if(ents.length===0){el.innerHTML=`<div class="empty"><i class="ti ti-chart-bar"></i>Nicio înregistrare pentru ${annualYear}</div>`;return;}
+  const byType={};ents.forEach(e=>{byType[e.type]=(byType[e.type]||0)+(e.cost||0)});
+  const md=monthData(annualYear);const mx=Math.max(...md,1);
+  el.innerHTML=`
+    <div class="sgrid" style="margin-bottom:10px">
+      <div class="scard"><div class="sval">${total.toLocaleString()} lei</div><div class="slbl">Total ${annualYear}</div></div>
+      <div class="scard"><div class="sval">${ents.length}</div><div class="slbl">Înregistrări</div></div>
+    </div>
+    <div class="card"><div class="ctit">Pe tip</div>
+      ${Object.entries(byType).map(([t,c])=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--border)">
+        <div class="ico ${TCLS[t]}"><i class="ti ${TICON[t]}"></i></div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--text)">${TLAB[t]}</div>
+        <div style="font-size:11px;color:var(--text2)">${ents.filter(e=>e.type===t).length} înregistrări</div></div>
+        <div style="font-size:14px;font-weight:600;color:var(--g600)">${c.toLocaleString()} lei</div>
+      </div>`).join('')}
+    </div>
+    <div class="card"><div class="ctit">Distribuție lunară</div>
+      <div class="mbar-wrap">${md.map((v,i)=>`<div class="mbc" title="${MO[i]}: ${v} lei"><div class="mbar ${v>0?'d':''}" style="height:${Math.round(v/mx*66)+2}px"></div></div>`).join('')}</div>
+      <div style="display:flex;justify-content:space-between"><span style="font-size:9px;color:var(--text2)">Ian</span><span style="font-size:9px;color:var(--text2)">Dec</span></div>
+    </div>
+    <div class="card"><div class="ctit">Detalii lunare</div>
+      ${md.map((v,i)=>v>0?`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--border);font-size:13px"><span style="color:var(--text2)">${MO[i]}</span><span style="font-weight:600;color:var(--text)">${v.toLocaleString()} lei</span></div>`:'').join('')}
+      <div style="display:flex;justify-content:space-between;padding:8px 0 0;font-size:14px;font-weight:600"><span style="color:var(--text2)">Total</span><span style="color:var(--g600)">${total.toLocaleString()} lei</span></div>
+    </div>`;
+}
+function changeYear(d){annualYear+=d;renderAnnual()}
+
+function renderAll(){renderHdr();renderHome();renderWeightPage();renderVisits();renderVaccines();renderAnnual()}
+
+function nav(name,btn){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+name).classList.add('on');
+  btn.classList.add('on');
+}
+
+function selType(t,btn){
+  cType=t;
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  const isW=t==='weight';
+  document.getElementById('nextDG').style.display=t==='vaccine'?'block':'none';
+  document.getElementById('weightFg').style.display=isW?'block':'none';
+  document.getElementById('costFg').style.display=isW?'none':'block';
+  document.getElementById('titleLbl').textContent=isW?'Titlu (opțional)':'Titlu';
+  document.getElementById('iTitle').placeholder=isW?'ex: Cântărire la vet':'ex: Control anual, Vaccin...';
+}
+
+function openAdd(){
+  ['iTitle','iCost','iNext','iNotes','iWeight'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('iDate').value=new Date().toISOString().split('T')[0];
+  document.getElementById('nextDG').style.display='none';
+  document.getElementById('weightFg').style.display='none';
+  document.getElementById('costFg').style.display='block';
+  document.getElementById('titleLbl').textContent='Titlu';
+  document.getElementById('iTitle').placeholder='ex: Control anual...';
+  cType='visit';
+  document.querySelectorAll('.tbtn').forEach((b,i)=>b.classList.toggle('on',i===0));
+  document.getElementById('addOv').classList.add('on');
+}
+
+function closeOv(id){document.getElementById(id).classList.remove('on')}
+function bgClose(e,id){if(e.target===document.getElementById(id))closeOv(id)}
+
+function saveEntry(){
+  const isW=cType==='weight';
+  let title=document.getElementById('iTitle').value.trim();
+  if(isW&&!title)title='Cântărire';
+  if(!isW&&!title){document.getElementById('iTitle').focus();return;}
+  const kg=isW?parseFloat(document.getElementById('iWeight').value):null;
+  if(isW&&(!kg||kg<=0)){document.getElementById('iWeight').focus();return;}
+  entries.push({id:nid++,type:cType,title,date:document.getElementById('iDate').value||new Date().toISOString().split('T')[0],cost:isW?0:(parseFloat(document.getElementById('iCost').value)||0),nextDate:document.getElementById('iNext').value||'',notes:document.getElementById('iNotes').value.trim(),kg:kg||undefined});
+  savAll();closeOv('addOv');renderAll();
+}
+
+function delEntry(id){if(confirm('Ștergi această înregistrare?')){entries=entries.filter(e=>e.id!==id);savAll();renderAll()}}
+
+function buildEmojiGrid(){document.getElementById('egrid').innerHTML=EMOJIS.map(em=>`<button class="ebtn ${em===selEmoji?'on':''}" onclick="pickEmoji('${em}',this)">${em}</button>`).join('')}
+function pickEmoji(em,btn){selEmoji=em;document.querySelectorAll('.ebtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function openPet(){document.getElementById('pnm').value=pet.name;document.getElementById('pbr').value=pet.breed;document.getElementById('pbd').value=pet.birth;document.getElementById('psp').value=pet.species;selEmoji=pet.emoji;buildEmojiGrid();document.getElementById('petOv').classList.add('on')}
+function savePet(){pet={name:document.getElementById('pnm').value.trim()||pet.name,breed:document.getElementById('pbr').value.trim(),birth:document.getElementById('pbd').value,species:document.getElementById('psp').value,emoji:selEmoji};savAll();closeOv('petOv');renderAll()}
+
+function exportCSV(){
+  const rows=[['Data','Tip','Titlu','Cost (lei)','Greutate (kg)','Note','Data rapel'],...entries.sort((a,b)=>new Date(a.date)-new Date(b.date)).map(e=>[e.date,TLAB[e.type],e.title,e.cost||0,e.kg||'',e.notes||'',e.nextDate||''])];
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=pet.name+'_jurnal.csv';a.click();
+}
+
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+renderAll();
+</script>
+</body>
+</html>
