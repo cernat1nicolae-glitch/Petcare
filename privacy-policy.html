@@ -1,76 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy - PetCare</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
-    h1 { color: #2c7a4b; }
-    h2 { color: #2c7a4b; margin-top: 30px; }
-    p { margin-bottom: 15px; }
+    :root {
+      --bg: #f9f9fb; --card: #ffffff; --primary: #3d7eff;
+      --primary-light: #eef3ff; --text: #1a1a2e; --muted: #5a6072; --border: #e4e7ef;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px; }
+    header { background: linear-gradient(135deg, #1a73e8 0%, #3d7eff 50%, #6a9fff 100%); color: #fff; padding: 48px 24px 40px; text-align: center; }
+    header .paw { font-size: 44px; display: block; margin-bottom: 10px; }
+    header h1 { font-size: 1.9rem; font-weight: 700; }
+    header p  { margin-top: 6px; opacity: 0.85; font-size: 0.9rem; }
+    .lang-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 14px 16px; background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    .lang-btn { padding: 6px 14px; border-radius: 99px; border: 1.5px solid var(--border); background: transparent; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--muted); transition: all 0.2s; }
+    .lang-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    main { max-width: 760px; margin: 0 auto; padding: 36px 20px 72px; }
+    .lang-section { display: none; }
+    .lang-section.visible { display: block; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .badge { display: inline-flex; align-items: center; gap: 5px; background: var(--primary-light); color: var(--primary); border-radius: 99px; padding: 4px 12px; font-size: 0.8rem; font-weight: 600; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; margin-bottom: 16px; }
+    section h2 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    section h2 .icon { width: 30px; height: 30px; background: var(--primary-light); border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    section p { color: var(--muted); margin-bottom: 9px; font-size: 0.93rem; }
+    section p:last-child { margin-bottom: 0; }
+    ul { list-style: none; padding: 0; margin: 8px 0 0; }
+    ul li { padding: 6px 0 6px 22px; position: relative; color: var(--muted); font-size: 0.93rem; border-bottom: 1px solid var(--border); }
+    ul li:last-child { border-bottom: none; }
+    ul li::before { content: "•"; position: absolute; left: 5px; color: var(--primary); font-weight: 700; }
+    .highlight { background: #e8f5e9; border-left: 4px solid #43a047; border-radius: 8px; padding: 12px 16px; margin: 12px 0 0; color: #2e7d32; font-size: 0.88rem; }
+    .highlight strong { display: block; margin-bottom: 3px; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .contact-card { background: linear-gradient(135deg, #1a73e8, #3d7eff); color: #fff; border-radius: 14px; padding: 24px 28px; margin-bottom: 16px; text-align: center; }
+    .contact-card h2 { color: #fff; font-size: 1.05rem; margin-bottom: 8px; }
+    .contact-card a { color: #fff; font-weight: 700; font-size: 0.98rem; border-bottom: 1px dashed rgba(255,255,255,0.5); padding-bottom: 2px; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
+    @media (max-width: 480px) { section { padding: 18px 16px; } header h1 { font-size: 1.5rem; } }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy</h1>
-  <p>This privacy policy applies to the Pet Care App app for mobile devices, together with any related services operated by Nicolae Pentrisor Cernat (collectively, the "Application"). Nicolae Pentrisor Cernat is hereby referred to as the "Service Provider".</p>
 
-  <h2>Information Collection and Use</h2>
-  <p>The Application does not require a user account to sign in and does not directly collect personal identity information. However, the Application utilizes third-party Software Development Kits (SDKs), specifically Google AdMob, which automatically collect and share certain data to serve advertisements and perform system analytics. This automatically collected data may include your device's Internet Protocol (IP) address, mobile operating system, unique device identifiers (such as the Android Advertising ID), app interactions (e.g., ad clicks), and technical diagnostics or crash logs. The information requested by the Service Provider or transmitted via integrated third-party services will be retained and used as described in this privacy policy.</p>
+<header>
+  <span class="paw">🐾</span>
+  <h1>PetCare</h1>
+  <p>Privacy Policy</p>
+  <p style="margin-top:4px;font-size:0.8rem;opacity:0.7;">Effective: 15 June 2026</p>
+</header>
 
-  <h2>Cookies and Tracking Technologies</h2>
-  <p>The Application or its third-party SDKs may use cookies, SDKs, pixels, and similar technologies to support functionality, analytics, or service delivery. Where required by applicable law, the Service Provider will obtain consent before using non-essential tracking technologies.</p>
+<div class="lang-bar">
+  <button class="lang-btn" onclick="setLang('ro',this)">🇷🇴 RO</button>
+  <button class="lang-btn active" onclick="setLang('en',this)">🇬🇧 EN</button>
+  <button class="lang-btn" onclick="setLang('de',this)">🇩🇪 DE</button>
+  <button class="lang-btn" onclick="setLang('pl',this)">🇵🇱 PL</button>
+  <button class="lang-btn" onclick="setLang('es',this)">🇪🇸 ES</button>
+  <button class="lang-btn" onclick="setLang('it',this)">🇮🇹 IT</button>
+  <button class="lang-btn" onclick="setLang('fr',this)">🇫🇷 FR</button>
+</div>
 
-  <h2>Your Rights</h2>
-  <p>You may request access to, correction of, or deletion of your personal data held by the Service Provider. To exercise these rights, or to withdraw consent where processing is based on consent, contact the Service Provider at cernat1nicolae@gmail.com.</p>
+<main>
 
-  <h2>Your California Privacy Rights (CCPA/CPRA)</h2>
-  <p>If you are a California resident, you have the right to know what personal information is collected, the right to delete personal information, the right to opt out of the sale or sharing of personal information, and the right to non-discrimination for exercising these rights. To exercise your CCPA/CPRA rights, contact the Service Provider at cernat1nicolae@gmail.com.</p>
-  <p>The Service Provider may use the information you provide to send important information, required notices, and, where permitted by law, marketing communications.</p>
+<!-- RO -->
+<div class="lang-section" id="lang-ro">
+  <div class="badge-row"><span class="badge">✅ Conform Google Play</span><span class="badge">🔒 Stocare locală</span><span class="badge">💳 Google Play Billing</span><span class="badge">📢 AdMob</span></div>
+  <section><h2><span class="icon">ℹ️</span> Introducere</h2><p>Această Politică de Confidențialitate se aplică aplicației <strong>PetCare</strong> operată de <strong>Nicolae Pentrisor Cernat</strong> („Furnizorul de Servicii"). Prin utilizarea aplicației, ești de acord cu practicile descrise aici.</p></section>
+  <section><h2><span class="icon">📋</span> Date colectate</h2>
+    <p>Nu este necesar un cont. Poți introduce opțional:</p>
+    <ul><li>Numele, specia și rasa animalului</li><li>Data nașterii</li><li>Fotografii ale animalului</li><li>Înregistrări medicale și notițe</li></ul>
+    <div class="highlight"><strong>🔒 Datele rămân pe dispozitivul tău</strong>Toate datele sunt stocate exclusiv local. Nu se transmit pe niciun server extern.</div>
+    <p style="margin-top:12px;">SDK-urile terțe (AdMob) pot colecta automat: adresă IP, OS, Advertising ID, interacțiuni și jurnale de erori.</p>
+  </section>
+  <section><h2><span class="icon">💳</span> Plăți In-App</h2><p>Achizițiile premium sunt procesate prin <strong>Google Play Billing</strong>. Furnizorul de Servicii nu are acces la datele cardului tău.</p><p>Detalii: <a href="https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&ldt=privacynotice" target="_blank">Google Payments Privacy Notice</a></p></section>
+  <section><h2><span class="icon">📢</span> Publicitate (AdMob)</h2><p>Aplicația folosește <strong>Google AdMob</strong>. AdMob poate colecta Advertising ID pentru personalizarea reclamelor.</p><ul><li><strong>Android:</strong> Setări → Google → Anunțuri → Dezactivare personalizare</li></ul><p style="margin-top:10px;"><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p></section>
+  <section><h2><span class="icon">🤝</span> Acces terți</h2><p>Informațiile pot fi divulgate doar: conform legii, pentru protecția drepturilor/siguranței, sau furnizorilor de servicii de încredere.</p><p>Terți: <a href="https://policies.google.com/privacy" target="_blank">Google AdMob / Google Play Services</a></p></section>
+  <section><h2><span class="icon">🗑️</span> Ștergerea datelor</h2><p>Dezinstalarea aplicației șterge complet datele locale. Alte solicitări: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">⏱️</span> Retenția datelor</h2><ul><li><strong>Date animale:</strong> Local, șterse la dezinstalare</li><li><strong>Email:</strong> Păstrat doar cât este necesar</li><li><strong>AdMob:</strong> Gestionat de Google, max. 24 luni</li></ul></section>
+  <section><h2><span class="icon">⚖️</span> Drepturile tale</h2><p>Poți solicita acces, corectare sau ștergere: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">👶</span> Copii</h2><p>Aplicația nu este destinată copiilor sub 16 ani. Dacă un copil a furnizat date, contactează-ne imediat: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">🔐</span> Securitate</h2><p>Furnizorul de Servicii aplică măsuri de protecție fizice, electronice și procedurale. În caz de breșă, vei fi notificat conform legii.</p></section>
+  <section><h2><span class="icon">📅</span> Modificări</h2><p>Politica poate fi actualizată. Continuarea utilizării constituie acceptarea noilor termeni. <strong>Data curentă: 15 iunie 2026</strong></p></section>
+  <div class="contact-card"><h2>📬 Contact</h2><p style="color:rgba(255,255,255,0.85);margin-bottom:8px;">Întrebări despre confidențialitate?</p><a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></div>
+</div>
 
-  <h2>Third Party Access</h2>
-  <p>The Application utilizes third-party advertising and analytics services (such as Google AdMob) to serve ads and analyze app performance. These services may automatically collect and share certain non-sensitive data, including your device's approximate location, device advertising IDs, app interactions, and technical diagnostic logs. This data is transmitted off the device directly to these third-party providers in an encrypted format to facilitate service delivery and marketing.</p>
-  <p>Please note that the Application utilizes third-party services that have their own Privacy Policy about handling data. Below are the links to the Privacy Policy of the third-party service providers used by the Application:</p>
-  <ul>
-    <li><a href="https://policies.google.com/privacy">Google AdMob / Google Play Services Privacy Policy</a></li>
-  </ul>
-  <p>The Service Provider may disclose User Provided and Automatically Collected Information:</p>
-  <ul>
-    <li>as required by law, such as to comply with a subpoena, or similar legal process;</li>
-    <li>when they believe in good faith that disclosure is necessary to protect their rights, protect your safety or the safety of others, investigate fraud, or respond to a government request;</li>
-    <li>with their trusted services providers who work on their behalf, do not have an independent use of the information the Service Provider discloses to them, and have agreed to adhere to the rules set forth in this privacy statement.</li>
-  </ul>
+<!-- EN -->
+<div class="lang-section visible" id="lang-en">
+  <div class="badge-row"><span class="badge">✅ Google Play compliant</span><span class="badge">🔒 Local storage only</span><span class="badge">💳 Google Play Billing</span><span class="badge">📢 AdMob</span></div>
+  <section><h2><span class="icon">ℹ️</span> Introduction</h2><p>This Privacy Policy applies to the <strong>PetCare</strong> app operated by <strong>Nicolae Pentrisor Cernat</strong> ("Service Provider"). By using the app, you agree to the practices described here.</p></section>
+  <section><h2><span class="icon">📋</span> Data We Collect</h2>
+    <p>No account is required. You may optionally enter:</p>
+    <ul><li>Pet name, species, and breed</li><li>Date of birth</li><li>Photos of your pet</li><li>Health records and medical notes</li></ul>
+    <div class="highlight"><strong>🔒 Your data stays on your device</strong>All pet data is stored locally only. Nothing is uploaded to external servers.</div>
+    <p style="margin-top:12px;">Third-party SDKs (AdMob) may automatically collect: IP address, OS, Advertising ID, app interactions, and crash logs.</p>
+  </section>
+  <section><h2><span class="icon">💳</span> In-App Purchases</h2><p>Premium features are processed via <strong>Google Play Billing</strong>. The Service Provider has no access to your card details.</p><p>Details: <a href="https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&ldt=privacynotice" target="_blank">Google Payments Privacy Notice</a></p></section>
+  <section><h2><span class="icon">📢</span> Advertising (AdMob)</h2><p>The app uses <strong>Google AdMob</strong>. AdMob may collect your Advertising ID to personalise ads.</p><ul><li><strong>Android:</strong> Settings → Google → Ads → Opt out of Ads Personalisation</li></ul><p style="margin-top:10px;"><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p></section>
+  <section><h2><span class="icon">🤝</span> Third-Party Access</h2><p>Information may be disclosed only: as required by law, to protect rights/safety, or to trusted service providers.</p><p>Third parties: <a href="https://policies.google.com/privacy" target="_blank">Google AdMob / Google Play Services</a></p></section>
+  <section><h2><span class="icon">🗑️</span> Data Deletion</h2><p>Uninstalling the app deletes all local data. For other requests: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">⏱️</span> Data Retention</h2><ul><li><strong>Pet data:</strong> Local, deleted on uninstall</li><li><strong>Email:</strong> Kept only as long as needed</li><li><strong>AdMob:</strong> Managed by Google, max. 24 months</li></ul></section>
+  <section><h2><span class="icon">⚖️</span> Your Rights</h2><p>You may request access, correction, or deletion: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">🌴</span> California Privacy Rights (CCPA/CPRA)</h2><p>California residents may request to know, delete, or opt out of the sale of their data. Contact: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">👶</span> Children</h2><p>The app is not intended for children under 16. If a child has provided data, contact <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a> for immediate deletion.</p></section>
+  <section><h2><span class="icon">🔐</span> Security</h2><p>The Service Provider maintains physical, electronic, and procedural safeguards. In the event of a breach, you will be notified as required by law.</p></section>
+  <section><h2><span class="icon">📅</span> Changes</h2><p>This policy may be updated. Continued use constitutes acceptance. <strong>Current effective date: 15 June 2026</strong></p></section>
+  <div class="contact-card"><h2>📬 Contact Us</h2><p style="color:rgba(255,255,255,0.85);margin-bottom:8px;">Questions about this Privacy Policy?</p><a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></div>
+</div>
 
-  <h2>Opt-Out Rights</h2>
-  <p>You can stop further collection of information from your mobile device by uninstalling the Application. Uninstalling will stop the Application from collecting data from your device, but it does not automatically delete information that has already been transmitted to the Service Provider or to third parties.</p>
-  <p>To request deletion of your personal data, to withdraw consent, or to exercise any of your rights, contact the Service Provider at cernat1nicolae@gmail.com.</p>
+<!-- DE -->
+<div class="lang-section" id="lang-de">
+  <div class="badge-row"><span class="badge">✅ Google Play konform</span><span class="badge">🔒 Lokale Speicherung</span><span class="badge">💳 Google Play Billing</span><span class="badge">📢 AdMob</span></div>
+  <section><h2><span class="icon">ℹ️</span> Einleitung</h2><p>Diese Datenschutzrichtlinie gilt für die <strong>PetCare</strong>-App, betrieben von <strong>Nicolae Pentrisor Cernat</strong> („Dienstanbieter"). Durch die Nutzung der App stimmen Sie den hier beschriebenen Praktiken zu.</p></section>
+  <section><h2><span class="icon">📋</span> Erhobene Daten</h2>
+    <p>Es ist kein Konto erforderlich. Sie können optional eingeben:</p>
+    <ul><li>Name, Art und Rasse des Haustieres</li><li>Geburtsdatum</li><li>Fotos Ihres Haustieres</li><li>Gesundheitsaufzeichnungen und Notizen</li></ul>
+    <div class="highlight"><strong>🔒 Ihre Daten bleiben auf Ihrem Gerät</strong>Alle Daten werden ausschließlich lokal gespeichert. Es werden keine Daten auf externe Server übertragen.</div>
+    <p style="margin-top:12px;">Drittanbieter-SDKs (AdMob) können automatisch erfassen: IP-Adresse, OS, Werbe-ID, App-Interaktionen und Absturzprotokolle.</p>
+  </section>
+  <section><h2><span class="icon">💳</span> In-App-Käufe</h2><p>Premium-Funktionen werden über <strong>Google Play Billing</strong> abgewickelt. Der Dienstanbieter hat keinen Zugang zu Ihren Zahlungsdaten.</p><p>Details: <a href="https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&ldt=privacynotice" target="_blank">Google Payments Datenschutzhinweis</a></p></section>
+  <section><h2><span class="icon">📢</span> Werbung (AdMob)</h2><p>Die App verwendet <strong>Google AdMob</strong>. AdMob kann Ihre Werbe-ID zur Personalisierung von Anzeigen erfassen.</p><ul><li><strong>Android:</strong> Einstellungen → Google → Anzeigen → Personalisierung deaktivieren</li></ul><p style="margin-top:10px;"><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p></section>
+  <section><h2><span class="icon">🤝</span> Drittanbieter-Zugang</h2><p>Daten werden nur weitergegeben: gemäß Gesetz, zum Schutz von Rechten/Sicherheit oder an vertrauenswürdige Dienstleister.</p><p>Drittanbieter: <a href="https://policies.google.com/privacy" target="_blank">Google AdMob / Google Play Services</a></p></section>
+  <section><h2><span class="icon">🗑️</span> Datenlöschung</h2><p>Die Deinstallation der App löscht alle lokalen Daten. Weitere Anfragen: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">⏱️</span> Datenspeicherung</h2><ul><li><strong>Haustierdaten:</strong> Lokal, bei Deinstallation gelöscht</li><li><strong>E-Mail:</strong> Nur so lange wie nötig</li><li><strong>AdMob:</strong> Von Google verwaltet, max. 24 Monate</li></ul></section>
+  <section><h2><span class="icon">⚖️</span> Ihre Rechte</h2><p>Sie können Zugang, Berichtigung oder Löschung beantragen: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">👶</span> Kinder</h2><p>Die App ist nicht für Kinder unter 16 Jahren bestimmt. Falls ein Kind Daten übermittelt hat, kontaktieren Sie uns umgehend: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">🔐</span> Sicherheit</h2><p>Der Dienstanbieter wendet physische, elektronische und verfahrenstechnische Schutzmaßnahmen an. Bei einem Datenschutzverstoß werden Sie gesetzeskonform benachrichtigt.</p></section>
+  <section><h2><span class="icon">📅</span> Änderungen</h2><p>Diese Richtlinie kann aktualisiert werden. Die fortgesetzte Nutzung gilt als Zustimmung. <strong>Aktuelles Datum: 15. Juni 2026</strong></p></section>
+  <div class="contact-card"><h2>📬 Kontakt</h2><p style="color:rgba(255,255,255,0.85);margin-bottom:8px;">Fragen zum Datenschutz?</p><a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></div>
+</div>
 
-  <h2>Data Retention Policy</h2>
-  <p>The Service Provider retains personal data based on its necessity for the stated purposes:</p>
-  <ul>
-    <li><strong>User Provided Data:</strong> Since the app does not allow user account creation, no personal identity data is stored by the developer. Any explicit user inquiries sent via email are retained only as long as necessary to fulfill the request.</li>
-    <li><strong>Automatically Collected Data:</strong> Technical data collected automatically by third-party SDKs (such as AdMob) is managed according to their respective policies and is typically deleted or anonymized automatically within 90 days, up to a maximum of 24 months for general aggregated compliance logs.</li>
-    <li><strong>Aggregated and Anonymized Data:</strong> Retained indefinitely as it no longer identifies you.</li>
-  </ul>
-  <p>You may request deletion of your personal data, subject to any legal obligation to retain it. If you want the Service Provider to delete data, please contact them at cernat1nicolae@gmail.com.</p>
+<!-- PL -->
+<div class="lang-section" id="lang-pl">
+  <div class="badge-row"><span class="badge">✅ Zgodne z Google Play</span><span class="badge">🔒 Lokalna pamięć</span><span class="badge">💳 Google Play Billing</span><span class="badge">📢 AdMob</span></div>
+  <section><h2><span class="icon">ℹ️</span> Wprowadzenie</h2><p>Niniejsza Polityka Prywatności dotyczy aplikacji <strong>PetCare</strong> obsługiwanej przez <strong>Nicolae Pentrisor Cernat</strong> („Dostawca usług"). Korzystając z aplikacji, akceptujesz opisane tu praktyki.</p></section>
+  <section><h2><span class="icon">📋</span> Zbierane dane</h2>
+    <p>Konto nie jest wymagane. Opcjonalnie możesz wprowadzić:</p>
+    <ul><li>Imię, gatunek i rasę zwierzęcia</li><li>Data urodzenia</li><li>Zdjęcia zwierzęcia</li><li>Dokumentacja medyczna i notatki</li></ul>
+    <div class="highlight"><strong>🔒 Twoje dane pozostają na urządzeniu</strong>Wszystkie dane są przechowywane wyłącznie lokalnie. Żadne dane nie są przesyłane na zewnętrzne serwery.</div>
+    <p style="margin-top:12px;">Zewnętrzne SDK (AdMob) mogą automatycznie zbierać: adres IP, OS, identyfikator reklamowy, interakcje i logi awarii.</p>
+  </section>
+  <section><h2><span class="icon">💳</span> Zakupy w aplikacji</h2><p>Funkcje premium są obsługiwane przez <strong>Google Play Billing</strong>. Dostawca usług nie ma dostępu do Twoich danych płatniczych.</p><p>Szczegóły: <a href="https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&ldt=privacynotice" target="_blank">Informacja o prywatności Google Payments</a></p></section>
+  <section><h2><span class="icon">📢</span> Reklamy (AdMob)</h2><p>Aplikacja używa <strong>Google AdMob</strong>. AdMob może zbierać identyfikator reklamowy w celu personalizacji reklam.</p><ul><li><strong>Android:</strong> Ustawienia → Google → Reklamy → Rezygnacja z personalizacji</li></ul><p style="margin-top:10px;"><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p></section>
+  <section><h2><span class="icon">🤝</span> Dostęp stron trzecich</h2><p>Dane mogą być ujawnione tylko: zgodnie z prawem, w celu ochrony praw/bezpieczeństwa lub zaufanym dostawcom usług.</p><p>Strony trzecie: <a href="https://policies.google.com/privacy" target="_blank">Google AdMob / Google Play Services</a></p></section>
+  <section><h2><span class="icon">🗑️</span> Usuwanie danych</h2><p>Odinstalowanie aplikacji usuwa wszystkie lokalne dane. Inne żądania: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">⏱️</span> Przechowywanie danych</h2><ul><li><strong>Dane zwierząt:</strong> Lokalnie, usuwane przy odinstalowaniu</li><li><strong>E-mail:</strong> Tylko tak długo, jak potrzeba</li><li><strong>AdMob:</strong> Zarządzane przez Google, maks. 24 miesiące</li></ul></section>
+  <section><h2><span class="icon">⚖️</span> Twoje prawa</h2><p>Możesz zażądać dostępu, korekty lub usunięcia: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">👶</span> Dzieci</h2><p>Aplikacja nie jest przeznaczona dla dzieci poniżej 16 lat. Jeśli dziecko podało dane, skontaktuj się natychmiast: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">🔐</span> Bezpieczeństwo</h2><p>Dostawca usług stosuje fizyczne, elektroniczne i proceduralne środki ochrony. W przypadku naruszenia zostaniesz powiadomiony zgodnie z prawem.</p></section>
+  <section><h2><span class="icon">📅</span> Zmiany</h2><p>Polityka może być aktualizowana. Kontynuowanie korzystania oznacza akceptację. <strong>Bieżąca data: 15 czerwca 2026</strong></p></section>
+  <div class="contact-card"><h2>📬 Kontakt</h2><p style="color:rgba(255,255,255,0.85);margin-bottom:8px;">Pytania dotyczące prywatności?</p><a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></div>
+</div>
 
-  <h2>Children</h2>
-  <p>The Application is not intended for children under 16 years of age, or such higher age as required by applicable law. The Service Provider does not knowingly solicit data from children or market the Application to them. Where parental or guardian consent is required under applicable law, the Application is not intended for use without that consent. In the event the Service Provider discovers that a child has provided personal information, the Service Provider will immediately delete this from their servers. If you are a parent or guardian and you are aware that your child has provided the Service Provider with personal information, please contact the Service Provider (cernat1nicolae@gmail.com) so that they will be able to take the necessary actions.</p>
+<!-- ES -->
+<div class="lang-section" id="lang-es">
+  <div class="badge-row"><span class="badge">✅ Cumple Google Play</span><span class="badge">🔒 Almacenamiento local</span><span class="badge">💳 Google Play Billing</span><span class="badge">📢 AdMob</span></div>
+  <section><h2><span class="icon">ℹ️</span> Introducción</h2><p>Esta Política de Privacidad aplica a la aplicación <strong>PetCare</strong> operada por <strong>Nicolae Pentrisor Cernat</strong> ("Proveedor de servicios"). Al usar la aplicación, aceptas las prácticas descritas aquí.</p></section>
+  <section><h2><span class="icon">📋</span> Datos recopilados</h2>
+    <p>No se requiere cuenta. Opcionalmente puedes introducir:</p>
+    <ul><li>Nombre, especie y raza de tu mascota</li><li>Fecha de nacimiento</li><li>Fotos de tu mascota</li><li>Registros médicos y notas de salud</li></ul>
+    <div class="highlight"><strong>🔒 Tus datos permanecen en tu dispositivo</strong>Todos los datos se almacenan exclusivamente de forma local. No se transmiten a servidores externos.</div>
+    <p style="margin-top:12px;">Los SDKs de terceros (AdMob) pueden recopilar automáticamente: IP, SO, ID publicitario, interacciones y registros de errores.</p>
+  </section>
+  <section><h2><span class="icon">💳</span> Compras en la aplicación</h2><p>Las funciones premium se procesan a través de <strong>Google Play Billing</strong>. El Proveedor de servicios no tiene acceso a tus datos de pago.</p><p>Detalles: <a href="https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&ldt=privacynotice" target="_blank">Aviso de privacidad de Google Payments</a></p></section>
+  <section><h2><span class="icon">📢</span> Publicidad (AdMob)</h2><p>La app usa <strong>Google AdMob</strong>. AdMob puede recopilar tu ID publicitario para personalizar anuncios.</p><ul><li><strong>Android:</strong> Ajustes → Google → Anuncios → Inhabilitar personalización</li></ul><p style="margin-top:10px;"><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p></section>
+  <section><h2><span class="icon">🤝</span> Acceso de terceros</h2><p>La información solo puede divulgarse: según la ley, para proteger derechos/seguridad o a proveedores de confianza.</p><p>Terceros: <a href="https://policies.google.com/privacy" target="_blank">Google AdMob / Google Play Services</a></p></section>
+  <section><h2><span class="icon">🗑️</span> Eliminación de datos</h2><p>Desinstalar la app elimina todos los datos locales. Otras solicitudes: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">⏱️</span> Retención de datos</h2><ul><li><strong>Datos de mascotas:</strong> Locales, eliminados al desinstalar</li><li><strong>Correo electrónico:</strong> Solo el tiempo necesario</li><li><strong>AdMob:</strong> Gestionado por Google, máx. 24 meses</li></ul></section>
+  <section><h2><span class="icon">⚖️</span> Tus derechos</h2><p>Puedes solicitar acceso, corrección o eliminación: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">👶</span> Menores</h2><p>La app no está destinada a menores de 16 años. Si un menor ha proporcionado datos, contáctanos: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">🔐</span> Seguridad</h2><p>El Proveedor de servicios aplica salvaguardas físicas, electrónicas y procedimentales. En caso de violación de datos, serás notificado según la ley.</p></section>
+  <section><h2><span class="icon">📅</span> Cambios</h2><p>Esta política puede actualizarse. El uso continuado implica aceptación. <strong>Fecha actual: 15 de junio de 2026</strong></p></section>
+  <div class="contact-card"><h2>📬 Contacto</h2><p style="color:rgba(255,255,255,0.85);margin-bottom:8px;">¿Preguntas sobre privacidad?</p><a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></div>
+</div>
 
-  <h2>Security</h2>
-  <p>The Service Provider is concerned about safeguarding the confidentiality of your information. The Service Provider provides physical, electronic, and procedural safeguards to protect information the Service Provider processes and maintains.</p>
+<!-- IT -->
+<div class="lang-section" id="lang-it">
+  <div class="badge-row"><span class="badge">✅ Conforme a Google Play</span><span class="badge">🔒 Archiviazione locale</span><span class="badge">💳 Google Play Billing</span><span class="badge">📢 AdMob</span></div>
+  <section><h2><span class="icon">ℹ️</span> Introduzione</h2><p>Questa Informativa sulla Privacy si applica all'app <strong>PetCare</strong> gestita da <strong>Nicolae Pentrisor Cernat</strong> ("Fornitore del servizio"). Utilizzando l'app, accetti le pratiche qui descritte.</p></section>
+  <section><h2><span class="icon">📋</span> Dati raccolti</h2>
+    <p>Non è richiesto alcun account. Puoi facoltativamente inserire:</p>
+    <ul><li>Nome, specie e razza del tuo animale</li><li>Data di nascita</li><li>Foto del tuo animale</li><li>Cartelle cliniche e note sulla salute</li></ul>
+    <div class="highlight"><strong>🔒 I tuoi dati rimangono sul tuo dispositivo</strong>Tutti i dati sono archiviati esclusivamente in locale. Nessun dato viene trasmesso a server esterni.</div>
+    <p style="margin-top:12px;">Gli SDK di terze parti (AdMob) possono raccogliere automaticamente: IP, OS, ID pubblicità, interazioni e log degli errori.</p>
+  </section>
+  <section><h2><span class="icon">💳</span> Acquisti in-app</h2><p>Le funzionalità premium vengono elaborate tramite <strong>Google Play Billing</strong>. Il Fornitore non ha accesso ai tuoi dati di pagamento.</p><p>Dettagli: <a href="https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&ldt=privacynotice" target="_blank">Informativa sulla privacy di Google Payments</a></p></section>
+  <section><h2><span class="icon">📢</span> Pubblicità (AdMob)</h2><p>L'app usa <strong>Google AdMob</strong>. AdMob può raccogliere il tuo ID pubblicità per personalizzare gli annunci.</p><ul><li><strong>Android:</strong> Impostazioni → Google → Annunci → Disattiva personalizzazione</li></ul><p style="margin-top:10px;"><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p></section>
+  <section><h2><span class="icon">🤝</span> Accesso di terze parti</h2><p>Le informazioni possono essere divulgate solo: per obbligo legale, per proteggere diritti/sicurezza o a fornitori fidati.</p><p>Terze parti: <a href="https://policies.google.com/privacy" target="_blank">Google AdMob / Google Play Services</a></p></section>
+  <section><h2><span class="icon">🗑️</span> Eliminazione dei dati</h2><p>Disinstallare l'app elimina tutti i dati locali. Altre richieste: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">⏱️</span> Conservazione dei dati</h2><ul><li><strong>Dati animali:</strong> Locali, eliminati alla disinstallazione</li><li><strong>Email:</strong> Solo per il tempo necessario</li><li><strong>AdMob:</strong> Gestito da Google, max. 24 mesi</li></ul></section>
+  <section><h2><span class="icon">⚖️</span> I tuoi diritti</h2><p>Puoi richiedere accesso, correzione o cancellazione: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">👶</span> Minori</h2><p>L'app non è destinata a minori di 16 anni. Se un minore ha fornito dati, contattaci immediatamente: <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">🔐</span> Sicurezza</h2><p>Il Fornitore applica misure di protezione fisiche, elettroniche e procedurali. In caso di violazione, sarai notificato secondo la legge.</p></section>
+  <section><h2><span class="icon">📅</span> Modifiche</h2><p>Questa informativa può essere aggiornata. L'uso continuato implica accettazione. <strong>Data attuale: 15 giugno 2026</strong></p></section>
+  <div class="contact-card"><h2>📬 Contattaci</h2><p style="color:rgba(255,255,255,0.85);margin-bottom:8px;">Domande sulla privacy?</p><a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></div>
+</div>
 
-  <h2>Data Breach Notification</h2>
-  <p>If a data breach occurs that affects your personal data, the Service Provider will notify you in accordance with applicable legal requirements, including, where required, providing information about the nature of the breach and the steps being taken to address it.</p>
+<!-- FR -->
+<div class="lang-section" id="lang-fr">
+  <div class="badge-row"><span class="badge">✅ Conforme Google Play</span><span class="badge">🔒 Stockage local</span><span class="badge">💳 Google Play Billing</span><span class="badge">📢 AdMob</span></div>
+  <section><h2><span class="icon">ℹ️</span> Introduction</h2><p>Cette Politique de Confidentialité s'applique à l'application <strong>PetCare</strong> exploitée par <strong>Nicolae Pentrisor Cernat</strong> (« Prestataire de services »). En utilisant l'application, vous acceptez les pratiques décrites ici.</p></section>
+  <section><h2><span class="icon">📋</span> Données collectées</h2>
+    <p>Aucun compte n'est requis. Vous pouvez saisir facultativement :</p>
+    <ul><li>Nom, espèce et race de votre animal</li><li>Date de naissance</li><li>Photos de votre animal</li><li>Dossiers médicaux et notes de santé</li></ul>
+    <div class="highlight"><strong>🔒 Vos données restent sur votre appareil</strong>Toutes les données sont stockées exclusivement en local. Aucune donnée n'est transmise à des serveurs externes.</div>
+    <p style="margin-top:12px;">Les SDK tiers (AdMob) peuvent collecter automatiquement : adresse IP, OS, identifiant publicitaire, interactions et journaux d'erreurs.</p>
+  </section>
+  <section><h2><span class="icon">💳</span> Achats intégrés</h2><p>Les fonctionnalités premium sont traitées via <strong>Google Play Billing</strong>. Le Prestataire n'a pas accès à vos données de paiement.</p><p>Détails : <a href="https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&ldt=privacynotice" target="_blank">Avis de confidentialité Google Payments</a></p></section>
+  <section><h2><span class="icon">📢</span> Publicité (AdMob)</h2><p>L'application utilise <strong>Google AdMob</strong>. AdMob peut collecter votre identifiant publicitaire pour personnaliser les annonces.</p><ul><li><strong>Android :</strong> Paramètres → Google → Annonces → Désactiver la personnalisation</li></ul><p style="margin-top:10px;"><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p></section>
+  <section><h2><span class="icon">🤝</span> Accès tiers</h2><p>Les informations ne peuvent être divulguées que : selon la loi, pour protéger des droits/la sécurité ou à des prestataires de confiance.</p><p>Tiers : <a href="https://policies.google.com/privacy" target="_blank">Google AdMob / Google Play Services</a></p></section>
+  <section><h2><span class="icon">🗑️</span> Suppression des données</h2><p>La désinstallation supprime toutes les données locales. Autres demandes : <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">⏱️</span> Conservation des données</h2><ul><li><strong>Données animaux :</strong> Locales, supprimées à la désinstallation</li><li><strong>E-mail :</strong> Conservé seulement le temps nécessaire</li><li><strong>AdMob :</strong> Géré par Google, max. 24 mois</li></ul></section>
+  <section><h2><span class="icon">⚖️</span> Vos droits</h2><p>Vous pouvez demander l'accès, la rectification ou la suppression : <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">👶</span> Enfants</h2><p>L'application n'est pas destinée aux enfants de moins de 16 ans. Si un enfant a fourni des données, contactez-nous immédiatement : <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></p></section>
+  <section><h2><span class="icon">🔐</span> Sécurité</h2><p>Le Prestataire applique des mesures de protection physiques, électroniques et procédurales. En cas de violation, vous serez notifié conformément à la loi.</p></section>
+  <section><h2><span class="icon">📅</span> Modifications</h2><p>Cette politique peut être mise à jour. L'utilisation continue vaut acceptation. <strong>Date actuelle : 15 juin 2026</strong></p></section>
+  <div class="contact-card"><h2>📬 Nous contacter</h2><p style="color:rgba(255,255,255,0.85);margin-bottom:8px;">Des questions sur la confidentialité ?</p><a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a></div>
+</div>
 
-  <h2>Changes</h2>
-  <p>The Service Provider may update this Privacy Policy from time to time. The Service Provider will notify you of material changes by posting the updated Privacy Policy with an effective date. Where required by law, the Service Provider will seek your consent to material changes before they take effect. Previous versions of this Privacy Policy will be maintained and made available upon request by contacting the Service Provider at cernat1nicolae@gmail.com.</p>
-  <p>This privacy policy is effective as of 2026-06-15.</p>
+</main>
 
-  <h2>Your Consent</h2>
-  <p>Where processing is based on consent, you provide that consent by affirmatively opting in to the relevant feature or action. You may withdraw consent at any time without affecting processing carried out before withdrawal. Processing based on other lawful bases is carried out as described above.</p>
+<footer>
+  © 2026 Nicolae Pentrisor Cernat · PetCare App · <a href="https://play.google.com/store" target="_blank">Google Play</a>
+</footer>
 
-  <h2>Contact Us</h2>
-  <p>If you have any questions regarding privacy while using the Application, or have questions about the practices, please contact the Service Provider via email at <a href="mailto:cernat1nicolae@gmail.com">cernat1nicolae@gmail.com</a>.</p>
+<script>
+  function setLang(lang, btn) {
+    document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('visible'));
+    document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('lang-' + lang).classList.add('visible');
+    btn.classList.add('active');
+  }
+</script>
 </body>
 </html>
